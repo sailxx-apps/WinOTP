@@ -1,4 +1,6 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Dispatching;
+using Microsoft.Windows.AppLifecycle;
 using System.Runtime.InteropServices;
 using WinOTP.Services;
 
@@ -7,7 +9,9 @@ namespace WinOTP;
 public partial class App : Application
 {
     private Window? _window;
+    private AppInstance? _instance;
     private static readonly string LogPath = Path.Combine(DataPaths.Root, "startup.log");
+    private static bool _canLog;
 
     public App()
     {
@@ -20,10 +24,8 @@ public partial class App : Application
         };
         try
         {
-            _ = DataPaths.File("vault.bin"); // Finish migration before startup logging creates the destination.
             InitializeComponent();
             DebugSettings.XamlResourceReferenceFailed += (_, e) => Log($"XAML resource reference failed: {e.Message}");
-            Log("App XAML initialized");
         }
         catch (Exception e)
         {
@@ -33,15 +35,34 @@ public partial class App : Application
         }
     }
 
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         try
         {
-            Log("OnLaunched entered");
+            if (!DataPaths.IsPreview)
+            {
+                _instance = AppInstance.FindOrRegisterForKey("sailxx.WinOTP.vault");
+                if (!_instance.IsCurrent)
+                {
+                    try
+                    {
+                        AllowSetForegroundWindow(_instance.ProcessId);
+                        await _instance.RedirectActivationToAsync(AppInstance.GetCurrent().GetActivatedEventArgs());
+                    }
+                    catch (Exception e) { ShowError(e); }
+                    finally { Exit(); }
+                    return;
+                }
+                var dispatcher = DispatcherQueue.GetForCurrentThread();
+                _instance.Activated += (_, _) => dispatcher.TryEnqueue(() => (_window as MainWindow)?.ShowWindow());
+            }
+            _ = DataPaths.File("vault.bin"); // Finish migration before startup logging creates the destination.
+            _canLog = true;
             Marshal.ThrowExceptionForHR(SetCurrentProcessExplicitAppUserModelID("sailxx.WinOTP"));
-            _window = new MainWindow();
+            var main = new MainWindow();
+            _window = main;
             Log("MainWindow constructed");
-            _window.Activate();
+            main.ShowWindow();
             Log("MainWindow activated");
         }
         catch (Exception e)
@@ -54,6 +75,7 @@ public partial class App : Application
 
     private static void Log(string text)
     {
+        if (!_canLog && !DataPaths.IsPreview) return;
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(LogPath)!);
@@ -77,6 +99,9 @@ public partial class App : Application
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
+
+    [DllImport("user32.dll")]
+    private static extern bool AllowSetForegroundWindow(uint processId);
 
     [DllImport("user32.dll", EntryPoint = "MessageBoxW", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int MessageBoxW(IntPtr window, string text, string caption, uint type);

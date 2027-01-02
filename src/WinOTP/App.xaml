@@ -3,38 +3,96 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
-          <Color x:Key="SystemAccentColor">#60DDFF</Color>
-          <Color x:Key="SystemAccentColorLight1">#69D2F8</Color>
-          <Color x:Key="SystemAccentColorLight2">#39D4FF</Color>
-          <Color x:Key="SystemAccentColorLight3">#B2EBFC</Color>
-          <SolidColorBrush x:Key="WinOTPAccentBrush" Color="#60DDFF"/>
-          <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFFFFF"/>
-          <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#CDCDCD"/>
-          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#CDCDCD"/>
-          <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#14FFFFFF"/>
+          <Color x:Key="SystemAccentColor">#408FE2</Color>
+          <Color x:Key="SystemAccentColorLight1">#6AB5F8</Color>
+          <Color x:Key="SystemAccentColorLight2">#8ACBFF</Color>
+          <Color x:Key="SystemAccentColorLight3">#B7DFFF</Color>
+          <SolidColorBrush x:Key="WinOTPAccentBrush" Color="{ThemeResource SystemAccentColorLight2}"/>
+          <SolidColorBrush x:Key="WinOTPTileBrush" Color="{ThemeResource SystemAccentColorLight2}" Opacity="0.14"/>
+          <SolidColorBrush x:Key="FocusStrokeColorOuterBrush" Color="{ThemeResource SystemAccentColorLight3}"/>
+          <StaticResource x:Key="SystemControlFocusVisualPrimaryBrush" ResourceKey="FocusStrokeColorOuterBrush"/>
+          <StaticResource x:Key="AccentFillColorDefaultBrush" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="AccentFillColorSecondaryBrush" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="AccentFillColorTertiaryBrush" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="AccentButtonBackground" ResourceKey="AccentFillColorDefaultBrush"/>
+          <StaticResource x:Key="AccentButtonBackgroundPointerOver" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="AccentButtonBackgroundPressed" ResourceKey="WinOTPAccentBrush"/>
+          <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#CCFFFFFF"/>
+          <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#80000000"/>
+          <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="AccentFillColorDefaultBrush"/>
+          <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="WinOTPAccentBrush"/>
+          <StaticResource x:Key="MenuFlyoutItemBackgroundPointerOver" ResourceKey="WinOTPTileBrush"/>
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="{ThemeResource SystemAccentColorLight2}" Opacity="0.22"/>
+          <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="WinOTPTileBrush"/>
+          <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="MenuFlyoutItemBackgroundPressed"/>
+          <StaticResource x:Key="SubtleFillColorSecondaryBrush" ResourceKey="WinOTPTileBrush"/>
+          <StaticResource x:Key="SubtleFillColorTertiaryBrush" ResourceKey="MenuFlyoutItemBackgroundPressed"/>
+          <SolidColorBrush x:Key="WinOTPInputStrokeBrush" Color="#32FFFFFF"/>
+          <SolidColorBrush x:Key="WinOTPInputStrokeHoverBrush" Color="#57FFFFFF"/>
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColorLight2}" Opacity="0.74"/>
+          <StaticResource x:Key="TextControlBorderBrush" ResourceKey="WinOTPInputStrokeBrush"/>
+          <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="WinOTPInputStrokeHoverBrush"/>
+          <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+          <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+          <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="{ThemeResource SystemAccentColorLight2}" Opacity="0.35"/>
+          <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#F5F7FA"/>
+          <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#C1CAD5"/>
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#C1CAD5"/>
+          <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#12EDF5FF"/>
           <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#1CFFFFFF"/>
           <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#12FFFFFF"/>
           <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#22FFFFFF"/>
           <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#0BFFFFFF"/>
           <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#26FFFFFF"/>
-          <SolidColorBrush x:Key="ContentDialogBackground" Color="#25282D"/>
+          <Color x:Key="WinOTPOverlayColor">#25282D</Color>
+          <SolidColorBrush x:Key="ContentDialogBackground" Color="{ThemeResource WinOTPOverlayColor}"/>
+          <SolidColorBrush x:Key="ContentDialogTopOverlay" Color="Transparent"/>
+          <SolidColorBrush x:Key="WinOTPDialogStrokeBrush" Color="{ThemeResource SystemAccentColorLight2}" Opacity="0.22"/>
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#27FFFFFF"/>
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{ThemeResource WinOTPOverlayColor}"/>
           <SolidColorBrush x:Key="ContentDialogSmokeFill" Color="#66000000"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
           <SolidColorBrush x:Key="WinOTPAccentBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="WinOTPTileBrush" Color="{ThemeResource SystemColorWindowColor}"/>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <ResourceDictionary.MergedDictionaries>
         <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
       </ResourceDictionary.MergedDictionaries>
-      <CornerRadius x:Key="ControlCornerRadius">10</CornerRadius>
+      <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
       <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+      <Thickness x:Key="MenuFlyoutPresenterThemePadding">4</Thickness>
+      <Thickness x:Key="ContentDialogPadding">16</Thickness>
+      <Thickness x:Key="ContentDialogTitleMargin">0,0,0,10</Thickness>
+      <Thickness x:Key="ContentDialogCommandSpaceMargin">0,12,0,0</Thickness>
       <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Variable"/></Style>
-      <Style TargetType="Button"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="40"/><Setter Property="CornerRadius" Value="10"/></Style>
-      <Style TargetType="TextBox"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="40"/><Setter Property="CornerRadius" Value="10"/></Style>
-      <Style TargetType="PasswordBox"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="40"/><Setter Property="CornerRadius" Value="10"/></Style>
-      <Style TargetType="ComboBox"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="40"/><Setter Property="CornerRadius" Value="10"/></Style>
-      <Style TargetType="ContentDialog"><Setter Property="FontFamily" Value="Segoe UI Variable"/></Style>
+      <Style TargetType="Button"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="36"/><Setter Property="CornerRadius" Value="8"/></Style>
+      <Style TargetType="TextBox"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="36"/><Setter Property="CornerRadius" Value="8"/></Style>
+      <Style TargetType="PasswordBox"><Setter Property="FontFamily" Value="Segoe UI Variable"/><Setter Property="MinHeight" Value="36"/><Setter Property="CornerRadius" Value="8"/></Style>
+      <Style TargetType="MenuFlyoutItem">
+        <Setter Property="FontFamily" Value="Segoe UI Variable"/>
+        <Setter Property="CornerRadius" Value="8"/>
+      </Style>
+      <Style x:Key="MenuStyle" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
+        <Setter Property="UseLayoutRounding" Value="True"/>
+      </Style>
+      <Style x:Key="MicaMenuStyle" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource MenuStyle}">
+        <Setter Property="Background" Value="Transparent"/>
+      </Style>
+      <Style x:Key="DialogButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="FontFamily" Value="Segoe UI Variable"/>
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="CornerRadius" Value="8"/>
+      </Style>
+      <Style x:Key="DialogStyle" TargetType="ContentDialog">
+        <Setter Property="FontFamily" Value="Segoe UI Variable"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="PrimaryButtonStyle" Value="{StaticResource DialogButtonStyle}"/>
+        <Setter Property="CloseButtonStyle" Value="{StaticResource DialogButtonStyle}"/>
+      </Style>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

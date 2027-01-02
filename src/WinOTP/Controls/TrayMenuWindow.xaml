@@ -1,0 +1,27 @@
+<Window x:Class="WinOTP.Controls.TrayMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinOTP tray menu">
+  <Border x:Name="MenuSurface" RequestedTheme="Dark" Padding="4"
+          Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+    <Grid RowSpacing="2" TabFocusNavigation="Cycle" KeyDown="Menu_KeyDown">
+      <Grid.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+          <Setter Property="Background" Value="Transparent"/>
+          <Setter Property="BorderThickness" Value="0"/>
+          <Setter Property="CornerRadius" Value="7"/>
+          <Setter Property="Padding" Value="8,0"/>
+          <Setter Property="HorizontalAlignment" Value="Stretch"/>
+          <Setter Property="HorizontalContentAlignment" Value="Left"/>
+          <Setter Property="VerticalAlignment" Value="Stretch"/>
+        </Style>
+      </Grid.Resources>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Button x:Name="OpenButton" Content="Open WinOTP" Click="Open_Click"/>
+      <Button x:Name="ExitButton" Grid.Row="1" Content="Exit" Click="Exit_Click"/>
+    </Grid>
+  </Border>
+</Window>
